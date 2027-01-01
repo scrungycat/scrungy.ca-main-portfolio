@@ -1,8 +1,8 @@
 # scrungycat.github.io
 scrungycat portfolio zone
 
-Main repo for hosting portfolio page
+Main repo for hosting my portfolio page!
 
-Sandbox zone for now until general page styling complete 
+Sandbox zone, main styling is mostly complete.
 
-Content will be added later
+Content will be added later.
