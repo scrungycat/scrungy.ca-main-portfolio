@@ -46,29 +46,49 @@ export function setupGuestbook(state) {
 }
 
 /* ---- Spam check (Cloudflare Turnstile), loaded when the window first opens ---- */
-let widget = null, token = '', waiting = null, loading = false;
+let widget = null, token = '', waiting = null, loading = false, problem = '';
+function settle(newToken, newProblem = '') {
+  token = newToken;
+  problem = newProblem;
+  if (token || problem) waiting?.();
+}
 function startCheck() {
-  if (loading || !siteKey || siteKey.startsWith('PASTE')) return;
+  if (loading || !siteKey) return;
   loading = true;
+  // Cloudflare's script calls this once it is ready to draw the widget
+  window.turnstileLoaded = () => {
+    try {
+      widget = turnstile.render(check, {
+        sitekey: siteKey, action: 'guestbook', theme: 'dark', size: 'flexible', appearance: 'interaction-only',
+        callback: t => settle(t),
+        'expired-callback': () => settle(''),
+        'error-callback': code => { settle('', `The spam check failed (code ${code}). Please try again.`); return true; },
+      });
+    } catch (err) {
+      console.error(err);
+      settle('', 'The spam check could not start.');
+    }
+  };
   const s = document.createElement('script');
-  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  s.onerror = () => { loading = false; s.remove(); };
-  s.onload = () => turnstile.ready(() => {
-    widget = turnstile.render(check, {
-      sitekey: siteKey, action: 'guestbook', theme: 'dark', size: 'flexible', appearance: 'interaction-only',
-      callback: t => { token = t; waiting?.(t); },
-      'expired-callback': () => { token = ''; },
-      'error-callback': () => { token = ''; },
-    });
-  });
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=turnstileLoaded';
+  s.onerror = () => { loading = false; s.remove(); settle('', 'The spam check could not load. An ad blocker may be stopping it.'); };
   document.head.append(s);
 }
+// Resolves with a token, or explains what went wrong
 function getToken() {
   if (token) return Promise.resolve(token);
+  if (problem && loading && widget === null) return Promise.reject(new Error(problem)); // it never started
+  if (problem && widget !== null) turnstile.reset(widget); // it failed earlier: try again
+  problem = '';
   startCheck();
   return new Promise((done, failed) => {
-    const timer = setTimeout(() => { waiting = null; failed(new Error('The spam check is taking too long. Please try again.')); }, 20000);
-    waiting = t => { clearTimeout(timer); waiting = null; done(t); };
+    const finish = () => {
+      clearTimeout(timer);
+      waiting = null;
+      if (token) done(token); else failed(new Error(problem || 'The spam check is taking too long. Please try again.'));
+    };
+    const timer = setTimeout(finish, 20000);
+    waiting = finish;
   });
 }
 win.addEventListener('opened', () => { hideToast(); startCheck(); });
