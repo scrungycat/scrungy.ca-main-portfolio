@@ -1,23 +1,21 @@
-/* Fonts, colours and shared pieces used by the portal and the admin page */
+/* Fonts, colours and shared pieces used by the portal and the admin page.
+   Three typefaces, one job each: --title for headings and names, --mono for all other text,
+   --pixel for the marquee and the counter digits */
 @font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600.woff2) format('woff2')}
 @font-face{font-family:'Martian Mono';font-weight:400;font-display:swap;src:url(../fonts/martian-mono-latin-400.woff2) format('woff2')}
 @font-face{font-family:'Martian Mono';font-weight:600;font-display:swap;src:url(../fonts/martian-mono-latin-600.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600.woff2) format('woff2')}
-@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800.woff2) format('woff2')}
-@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin-800.woff2) format('woff2')}
 @font-face{font-family:VT323;font-weight:400;font-display:swap;src:url(../fonts/vt323-latin-400.woff2) format('woff2')}
 
 :root{
   --bg:#1d1b30; --deep:#131125; --ink:#161429; --panel:#262340; --bar:#3d3a78; --line:#4a4780;
   --blue:#8299ee; --green:#7fdcb4; --pine:#2f6a58; --teal:#2f7f7c; --magenta:#ea72c8; --purple:#a77be0;
   --text:#eeecf9; --muted:#bab7d3;
-  --title:Fredoka,Nunito,sans-serif; --body:Nunito,system-ui,sans-serif;
+  --title:Fredoka,ui-rounded,system-ui,sans-serif;
   --mono:'Martian Mono',ui-monospace,Consolas,monospace; --pixel:VT323,ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);color-scheme:dark;font:16px/1.55 var(--body);overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);color-scheme:dark;font:14px/1.6 var(--mono);overflow-x:clip}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--title);font-weight:600;letter-spacing:-.01em;text-shadow:0 .035em 0 #a5479a,0 .07em 0 #5b3b93}
 a{color:var(--green)}

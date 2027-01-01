@@ -106,7 +106,7 @@ form.onsubmit = async e => {
     await post('messages', { name, text, token: await getToken() });
     say(name, text, 'me');
     if (msg.value.trim() === text) msg.value = '';
-    const reply = replied ? 'Got that one too.' : `${status.text ? status.text + '. ' : ''}Thanks for the message! It goes in the guestbook once I've read it.`;
+    const reply = replied ? 'Got that one too.' : "Thanks for the message! It goes in the guestbook once I've read it.";
     replied = true;
     setTimeout(() => say('Scrungy (auto-reply)', reply), 900);
   } catch (err) {

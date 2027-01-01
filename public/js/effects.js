@@ -7,7 +7,7 @@ export function setFx(on) {
   document.body.classList.toggle('fx-off', !fx);
   for (const b of buttons) {
     b.ariaPressed = fx;
-    if (b.classList.contains('fx')) b.textContent = 'FX ' + (fx ? 'on' : 'off');
+    if (b.classList.contains('fx')) b.textContent = 'fx ' + (fx ? 'on' : 'off');
   }
   for (const f of listeners) f();
 }

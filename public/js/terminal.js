@@ -27,6 +27,11 @@ const commands = {
   sudo: () => 'Nice try. This has been logged nowhere.',
 };
 
+// Clicking anywhere in the window goes to the input, unless text is being selected
+document.getElementById('terminal').addEventListener('click', e => {
+  if (!e.target.closest('button') && getSelection().isCollapsed) input.focus({ preventScroll: true });
+});
+
 document.querySelector('#terminal form').onsubmit = e => {
   e.preventDefault();
   const typed = input.value.trim(), name = typed.toLowerCase().replace(/\s+/g, ' ');

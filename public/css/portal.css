@@ -40,7 +40,7 @@
 /* about.txt */
 #about{left:150px;top:22px;width:min(620px,50vw)}
 #about h1{font-size:clamp(64px,9vw,124px);line-height:1;margin-bottom:20px}
-#about p{max-width:48ch;font-size:17px}
+#about p{max-width:56ch;line-height:1.75}
 #about .hello{font:600 14px/1.55 var(--mono);color:var(--green)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px;padding-top:18px;border-top:2px dashed var(--line)}
@@ -60,29 +60,30 @@
 #projects{right:34px;top:22px;width:min(440px,36vw)}
 #projects .in{padding:12px 20px 16px}
 #projects h2{display:inline-block;font-size:40px;line-height:1.1}
-.sub{display:inline-block;margin-left:16px;font:400 21px/1.2 var(--pixel);color:var(--green)}
+.sub{display:inline-block;margin-left:16px;font-size:13px;color:var(--green)}
 .top8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;list-style:none;margin:12px 0 0;padding:0}
-.top8 a,.top8 div{display:block;color:inherit;text-decoration:none;font-weight:800;font-size:13px;line-height:1.25;text-align:center}
+.top8 a,.top8 div{display:block;color:inherit;text-decoration:none;font-weight:600;font-size:11px;line-height:1.3;letter-spacing:-.04em;text-align:center}
 .top8 svg,.top8 img{display:block;width:100%;margin-bottom:5px;border:2px solid var(--blue);border-radius:10px;background:#4b2a5e;transition:.18s}
 .top8 a:hover{color:var(--magenta)}
 .top8 a:hover :is(svg,img){border-color:var(--magenta);transform:translateY(-5px);background:var(--pine)}
-.top8 div{color:var(--muted);font-weight:600}
+.top8 div{color:var(--muted);font-weight:400}
 .top8 div svg{border-style:dashed;border-color:#5f5b9c;background:none}
-.top8 text{fill:var(--blue);font:400 54px var(--pixel);text-anchor:middle}
+.top8 text{fill:var(--blue);font:600 38px var(--mono);text-anchor:middle}
 
 /* Terminal */
 #terminal{right:34px;top:361px;width:min(440px,36vw);height:clamp(280px,calc(100vh - 462px),440px);display:flex;flex-direction:column;background:#100e1f}
 #terminal:focus-within{border-color:var(--magenta)}
 #terminal pre{flex:1;min-height:0;margin:0;padding:12px 16px 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.5 var(--mono);color:var(--green)}
 #terminal form{display:flex;align-items:center;gap:8px;padding:6px 16px 14px;font:400 14px var(--mono);color:var(--magenta)}
-#terminal input{flex:1;padding:0;border:0;outline:0;background:none;color:var(--text);font:400 16px var(--mono);caret-color:var(--teal);caret-shape:block}
+#terminal input{flex:1;padding:0;border:0;outline:0;background:none;color:var(--text);font:400 14px var(--mono)}
+#terminal input,#say input,#say textarea{caret-color:var(--teal);caret-shape:block}
 
 /* Guestbook messenger */
 #guestbook{left:calc(50% - 250px);top:58px;width:min(430px,46vw)}
 .who{display:flex;gap:12px;align-items:center;padding:12px 16px;background:linear-gradient(#4b3a86,#34305f)}
 .who svg{width:54px;flex:none}
-.who strong{display:block;font-size:18px;line-height:1.2}
-.who span{display:flex;align-items:center;gap:7px;font-size:14px;overflow-wrap:anywhere}
+.who strong,#toast strong{display:block;font:600 20px/1.2 var(--title)}
+.who span{display:flex;align-items:center;gap:7px;font-size:12px;overflow-wrap:anywhere}
 .who span::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--green)}
 [data-mode=Away] .who span::before{background:#ffc46b}
 [data-mode=Busy] .who span::before{background:#ff6f7d}
@@ -90,16 +91,17 @@
 .tabs button{min-height:38px;padding:0 16px;border:0;border-radius:9px 9px 0 0;background:var(--panel);font:600 13px var(--mono)}
 .tabs button:hover{color:var(--magenta)}
 .tabs [aria-selected=true]{background:var(--ink);color:var(--green)}
-.log{height:190px;overflow:auto;padding:12px 16px;background:var(--ink);font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.log{height:190px;overflow:auto;padding:12px 16px;background:var(--ink);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#book{border-radius:0 0 10px 10px} /* last thing in the window, so it follows the rounded corners */
 .log p{margin-bottom:9px;white-space:pre-line}
-.log b{display:block;font-size:13px;color:#f08fd3}
+.log b{display:block;font-weight:600;color:#f08fd3}
 .log .me b{color:#9db0ff}
-.log .note{color:var(--muted);font-size:13px}
+.log .note{color:var(--muted);font-size:12px}
 .log article{padding:9px 0;border-bottom:1px dashed var(--line);white-space:pre-line}
-.log time{float:right;margin-left:10px;color:var(--muted);font-size:13px}
+.log time{float:right;margin-left:10px;color:var(--muted);font-size:12px}
 #say{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:12px 14px 14px}
 #say label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#say input,#say textarea{width:100%;padding:9px 11px;border:2px solid var(--line);border-radius:9px;background:var(--deep);color:var(--text);font:16px/1.35 var(--body);resize:none}
+#say input,#say textarea{width:100%;padding:9px 11px;border:2px solid var(--line);border-radius:9px;background:var(--deep);color:var(--text);font:400 14px/1.45 var(--mono);resize:none}
 #say input:hover,#say textarea:hover{border-color:var(--blue)}
 #say textarea{grid-column:1/-1;height:62px}
 #say button{min-height:44px;padding:0 15px;border:2px solid var(--blue);border-radius:9px;background:none;font:600 13px var(--mono)}
@@ -112,8 +114,7 @@
 /* ---- Sign-in popup ---- */
 #toast{position:fixed;left:150px;bottom:66px;z-index:1000;display:grid;grid-template-columns:50px 1fr 30px;gap:12px;align-items:center;width:min(310px,calc(100vw - 36px));padding:14px;border:2px solid var(--magenta);border-radius:12px;background:linear-gradient(#4b3a86,var(--panel));transition:transform .5s,visibility .5s}
 #toast.off{transform:translateY(190px);visibility:hidden}
-#toast div{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-#toast strong{display:block}
+#toast div{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 #toast button{padding:0;border:0;background:none}
 #toast button:hover{color:var(--magenta)}
 #toast .go{display:block;text-decoration:underline;color:var(--green)}
@@ -121,7 +122,7 @@
 
 /* ---- Taskbar ---- */
 .task{position:fixed;inset:auto 0 0;z-index:999;height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#131125f2;border-top:2px solid var(--blue);font:600 13px var(--mono)}
-.task b{margin-right:6px;font:800 15px Unbounded,var(--title);color:var(--green)}
+.task b{margin-right:6px;font-weight:600;color:var(--green)}
 .task button{height:36px;padding:0 13px;border:1.5px solid var(--line);border-radius:9px;background:var(--panel)}
 .task [aria-pressed=true]{border-color:var(--green)}
 .task button:hover{border-color:var(--magenta);color:var(--magenta)}
@@ -148,13 +149,13 @@
 /* ---- Screensaver ---- */
 #saver{position:fixed;inset:0;z-index:4000;background:#05040b;cursor:none}
 #saver canvas{display:block;width:100%;height:100%}
-#saver p{position:absolute;inset:auto 0 18px;text-align:center;font:400 20px var(--pixel);color:var(--muted);animation:tip 4s forwards}
+#saver p{position:absolute;inset:auto 0 18px;text-align:center;color:var(--muted);animation:tip 4s forwards}
 @keyframes tip{75%{opacity:1}to{opacity:0}}
 
-/* ---- Effects off ---- */
+/* ---- Effects off: background motion stops, hover animation stays ---- */
 .fx-off .cursor::after,.fx-off .marquee div{animation:none}
 .fx-off .marquee span+span{display:none}
-.fx-off *{transition-duration:0s!important}
+@media(prefers-reduced-motion:reduce){.fx-off *{transition-duration:0s!important}}
 
 /* ---- Phones and narrow windows: everything stacks ---- */
 @media(max-width:860px){
@@ -169,5 +170,7 @@
   .sub{display:block;margin-left:0}
   #terminal{height:360px}
   #toast{left:auto;right:18px}
+  #terminal input,#say input,#say textarea{font-size:16px} /* smaller text makes iPhones zoom in */
+  .top8 a,.top8 div{font-size:10px}
   .task [data-open]{display:none}
 }
