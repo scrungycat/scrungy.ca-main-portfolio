@@ -1,0 +1,37 @@
+/* Fonts, colours and shared pieces used by the portal and the admin page */
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:400;font-display:swap;src:url(../fonts/martian-mono-latin-400.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:600;font-display:swap;src:url(../fonts/martian-mono-latin-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800.woff2) format('woff2')}
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin-800.woff2) format('woff2')}
+@font-face{font-family:VT323;font-weight:400;font-display:swap;src:url(../fonts/vt323-latin-400.woff2) format('woff2')}
+
+:root{
+  --bg:#1d1b30; --deep:#131125; --ink:#161429; --panel:#262340; --bar:#3d3a78; --line:#4a4780;
+  --blue:#8299ee; --green:#7fdcb4; --pine:#2f6a58; --teal:#2f7f7c; --magenta:#ea72c8; --purple:#a77be0;
+  --text:#eeecf9; --muted:#bab7d3;
+  --title:Fredoka,Nunito,sans-serif; --body:Nunito,system-ui,sans-serif;
+  --mono:'Martian Mono',ui-monospace,Consolas,monospace; --pixel:VT323,ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);color-scheme:dark;font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--title);font-weight:600;letter-spacing:-.01em;text-shadow:0 .035em 0 #a5479a,0 .07em 0 #5b3b93}
+a{color:var(--green)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--green);border-radius:12px;background:var(--green);color:var(--deep);font:600 14px var(--mono);text-decoration:none;transition:.15s}
+.btn:hover{background:var(--magenta);border-color:var(--magenta);color:var(--deep);transform:translateY(-3px)}
+.btn.alt{background:none;color:var(--text);border-color:var(--blue)}
+.btn.alt:hover{color:var(--magenta)}
+
+/* Scroll bars: full styling where supported, plain colours in Firefox */
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#1a1830}
+::-webkit-scrollbar-thumb{background:#5a52a0;border:3px solid #1a1830;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:var(--magenta)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:#5a52a0 #1a1830}}

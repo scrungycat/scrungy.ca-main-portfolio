@@ -1,7 +1,33 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-12-27",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-db",
+      "database_id": "9e9d5a10-e148-4095-8b8a-472b33f9fff0"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "VISIT_LIMIT",
+      "namespace_id": "7301",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "MESSAGE_LIMIT",
+      "namespace_id": "7302",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAHMAEPT93fKe879_",
+    "ACCESS_TEAM_DOMAIN": "scrungy.cloudflareaccess.com",
+    "ACCESS_AUD": "ff53cb706f0ce1366d3dbb4d27d05fff4dd4afd03dcbb7636eceb3139c98e301"
   }
 }

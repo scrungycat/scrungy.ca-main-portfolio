@@ -1,0 +1,16 @@
+body{max-width:860px;margin:auto;padding:28px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+h1{font-size:clamp(36px,7vw,54px);line-height:1.1}
+h2{font-size:28px;line-height:1.2;margin-bottom:14px}
+#note{min-height:26px;margin:14px 0;color:var(--green);font-weight:600}
+#note.bad{color:#ff9aa5}
+section{margin-bottom:22px;padding:20px;border:2px solid var(--blue);border-radius:12px;background:var(--panel)}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{display:grid;gap:4px;font:600 13px var(--mono)}
+.wide{flex:1 1 240px}
+input,select{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:9px;background:var(--deep);color:var(--text);font:16px var(--body)}
+.visits{margin-top:14px;color:var(--muted)}
+article{padding:14px 0;border-top:1px dashed var(--line);overflow-wrap:anywhere}
+article p{margin:4px 0 10px;white-space:pre-line}
+article time{margin-left:10px;color:var(--muted);font-size:14px}
+article .btn{margin-right:8px}

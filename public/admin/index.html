@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guestbook admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/admin.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<header><h1>Guestbook admin</h1><a href="/">Back to scrungy.ca</a></header>
+<p id="note" role="status">Loading...</p>
+<main hidden>
+  <section>
+    <h2>My status</h2>
+    <form id="status"><label>Status <select id="mode"><option>Online</option><option>Away</option><option>Busy</option></select></label>
+      <label class="wide">Message <input id="text" maxlength="80"></label><button class="btn">Save status</button></form>
+    <p class="visits">Visits so far: <strong id="visits"></strong></p>
+  </section>
+  <section><h2>Waiting for approval</h2><div id="pending"></div></section>
+  <section><h2>In the guestbook</h2><div id="approved"></div></section>
+</main>
+</body>
+</html>
