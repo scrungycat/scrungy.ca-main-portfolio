@@ -1,0 +1,7 @@
+*.md
+/*.txt
+/schema.sql
+*.zip
+.env*
+.dev.vars*
+/.idea/

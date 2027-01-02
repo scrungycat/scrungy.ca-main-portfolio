@@ -1,115 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>scrungy.ca</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Scrungy's corner of the internet: projects, a guestbook and a working terminal.">
-<meta name="theme-color" content="#131125">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/fredoka-latin-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/portal.css">
-<script src="/js/first.js"></script>
-<script type="module" src="/js/main.js"></script>
+    <meta charset="utf-8">
+    <title>scrungy.ca</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Scrungy's corner of the internet: projects, a guestbook and a working terminal.">
+    <meta name="theme-color" content="#131125">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/fredoka-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/portal.css">
+    <script src="/js/first.js"></script>
+    <script type="module" src="/js/main.js"></script>
 </head>
 <body>
 <canvas id="grid" aria-hidden="true"></canvas>
 
 <!-- Edit the marquee here. main.js adds the second copy that makes it loop -->
-<div class="marquee"><div><span>Welcome to my corner of the internet<b>*</b>Mind the cables<b>*</b>Made by hand in a text editor<b>*</b>Now studying IT and cybersecurity<b>*</b>Drag the windows around, they don't mind</span></div></div>
+<div class="marquee">
+    <div><span>Welcome to my corner of the internet<b>*</b>Mind the cables<b>*</b>Made by hand in a text editor<b>*</b>Now studying IT and cybersecurity<b>*</b>Drag the windows around, they don't mind</span>
+    </div>
+</div>
 
 <main class="desk">
-  <nav class="icons" aria-label="Desktop">
-    <button class="icon" data-open="about"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M10 5h20l9 9v29H10z" fill="#8299ee"/><path d="M30 5v9h9z" fill="#eeecf9"/><path d="M16 22h17M16 29h17M16 36h10" stroke="#1d1b30" stroke-width="3" stroke-linecap="round"/></svg>about.txt</button>
-    <button class="icon" data-open="projects"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 12q0-4 4-4h11l5 6h16q4 0 4 4v20q0 4-4 4H8q-4 0-4-4z" fill="#a5479a"/><path d="M4 20h40v18q0 4-4 4H8q-4 0-4-4z" fill="#ea72c8"/></svg>projects</button>
-    <button class="icon" data-open="terminal"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="3" y="7" width="42" height="34" rx="6" fill="#131125" stroke="#7fdcb4" stroke-width="3"/><path d="m12 18 7 6-7 6M24 31h11" stroke="#7fdcb4" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>terminal</button>
-    <button class="icon" data-open="guestbook"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M8 5h32q5 0 5 5v19q0 5-5 5H23L12 44V34H8q-5 0-5-5V10q0-5 5-5" fill="#7fdcb4"/><circle cx="15" cy="20" r="3.4" fill="#131125"/><circle cx="24" cy="20" r="3.4" fill="#131125"/><circle cx="33" cy="20" r="3.4" fill="#131125"/></svg>guestbook</button>
-    <!-- Contact icon: add your address, then remove this comment wrapper
-    <a class="icon" href="mailto:you@example.com"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="5" fill="#a77be0"/><path d="m6 14 18 14 18-14" stroke="#eeecf9" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>contact</a>
-    -->
-  </nav>
-
-  <section class="win top" id="about">
-    <div class="bar"><b>about.txt</b><button aria-label="Close about">×</button></div>
-    <div class="in">
-      <div class="hello">hello, I'm</div>
-      <h1 data-bubble>Scrungy</h1>
-      <p>I've worked in and around tech for about 30 years. These days I write code for fun and study IT and cybersecurity.</p>
-      <div class="row">
-        <button class="btn" data-open="projects">Open projects</button>
-        <!-- Résumé button: put the file in public/, then remove this comment wrapper
-        <a class="btn alt" href="/resume.pdf">Résumé</a>
+    <nav class="icons" aria-label="Desktop">
+        <button class="icon" data-open="about">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path d="M10 5h20l9 9v29H10z" fill="#8299ee"/>
+                <path d="M30 5v9h9z" fill="#eeecf9"/>
+                <path d="M16 22h17M16 29h17M16 36h10" stroke="#1d1b30" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            about.txt
+        </button>
+        <button class="icon" data-open="projects">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path d="M4 12q0-4 4-4h11l5 6h16q4 0 4 4v20q0 4-4 4H8q-4 0-4-4z" fill="#a5479a"/>
+                <path d="M4 20h40v18q0 4-4 4H8q-4 0-4-4z" fill="#ea72c8"/>
+            </svg>
+            projects
+        </button>
+        <button class="icon" data-open="terminal">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+                <rect x="3" y="7" width="42" height="34" rx="6" fill="#131125" stroke="#7fdcb4" stroke-width="3"/>
+                <path d="m12 18 7 6-7 6M24 31h11" stroke="#7fdcb4" stroke-width="3.5" fill="none" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+            terminal
+        </button>
+        <button class="icon" data-open="guestbook">
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+                <path d="M8 5h32q5 0 5 5v19q0 5-5 5H23L12 44V34H8q-5 0-5-5V10q0-5 5-5" fill="#7fdcb4"/>
+                <circle cx="15" cy="20" r="3.4" fill="#131125"/>
+                <circle cx="24" cy="20" r="3.4" fill="#131125"/>
+                <circle cx="33" cy="20" r="3.4" fill="#131125"/>
+            </svg>
+            guestbook
+        </button>
+        <!-- Contact icon: add your address, then remove this comment wrapper
+        <a class="icon" href="mailto:you@example.com"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="5" fill="#a77be0"/><path d="m6 14 18 14 18-14" stroke="#eeecf9" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>contact</a>
         -->
-      </div>
-      <div class="strip">
-        <button class="switch" data-fx>Effects <i></i></button>
-        <div class="counter">visitor no. <span role="img" aria-label="loading"></span></div>
-      </div>
-    </div>
-  </section>
+    </nav>
 
-  <section class="win" id="projects">
-    <div class="bar"><b>C:\projects</b><button aria-label="Close projects">×</button></div>
-    <div class="in">
-      <h2 class="cursor"><span data-bubble>Projects</span></h2>
-      <p class="sub">Scrungy's Top 8</p>
-      <!-- To fill a slot, copy the Unbeetable <li> over it. An <img src="/img/name.png" alt=""> works in place of the <svg>; 400x304 pixels fits best -->
-      <ol class="top8">
-        <li><a href="https://unbeetable.scrungy.ca" target="_blank" rel="noopener"><svg viewBox="0 12 100 76" aria-hidden="true"><path d="M50 42q-27 0-22 23 6 19 22 23 16-4 22-23 5-23-22-23" fill="#ea72c8"/><path d="M50 43Q47 25 33 17q1 18 17 26 0-18 14-29 7 16-14 29" fill="#7fdcb4"/></svg>Unbeetable</a></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">2</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">3</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">4</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">5</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">6</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">7</text></svg>open slot</div></li>
-        <li><div><svg viewBox="0 12 100 76" aria-hidden="true"><text x="50" y="68">8</text></svg>open slot</div></li>
-      </ol>
-    </div>
-  </section>
+    <section class="win top" id="about">
+        <div class="bar"><b>about.txt</b>
+            <button aria-label="Close about">×</button>
+        </div>
+        <div class="in">
+            <div class="hello">hello, I'm</div>
+            <h1 data-bubble>Scrungy</h1>
+            <p>I've worked in and around tech for about 30 years. These days I write code for fun and study IT and
+                cybersecurity.</p>
+            <div class="row">
+                <button class="btn" data-open="projects">Open projects</button>
+                <!-- Résumé button: put the file in public/, then remove this comment wrapper
+                <a class="btn alt" href="/resume.pdf">Résumé</a>
+                -->
+            </div>
+            <div class="strip">
+                <button class="switch" data-fx>Effects <i></i></button>
+            </div>
+        </div>
+    </section>
 
-  <section class="win" id="terminal">
-    <div class="bar"><b>terminal</b><button aria-label="Close terminal">×</button></div>
-    <pre aria-live="polite">Welcome to scrungy.ca
+    <section class="win" id="projects">
+        <div class="bar"><b>C:\projects</b>
+            <button aria-label="Close projects">×</button>
+        </div>
+        <div class="in">
+            <h2 class="cursor"><span data-bubble>Projects</span></h2>
+            <p class="sub">Scrungy's Top 8</p>
+            <!-- To fill a slot, copy the Unbeetable <li> over it. Icons are two-tone: flat shapes in the site's colours, on a 100 x 100 viewBox -->
+            <ol class="top8">
+                <li><a href="https://unbeetable.scrungy.ca" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <path d="M47 31H53V50H47Z" fill="#7fdcb4"/>
+                        <path d="M50 31C43 15 29 10 12 11 16 30 30 41 50 31Z" fill="#7fdcb4"/>
+                        <path d="M50 31C57 15 71 10 88 11 84 30 70 41 50 31Z" fill="#7fdcb4"/>
+                        <path d="M50 46C66 41 78 49 78 62 78 76 57 78 53 89 52 93 48 93 47 89 43 78 22 76 22 62 22 49 34 41 50 46Z"
+                              fill="#ea72c8"/>
+                        <path d="M31 62Q31 54 39 53M60 69H69M55 76H61" fill="none" stroke="#8a3f86" stroke-width="3.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                    Unbeetable</a></li>
+                <li><a href="https://glucose.scrungy.ca" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <path d="M29 8H33V24H38L39 31H43V65H19V31H23L24 24H29ZM28 73H34V86H42V91H20V86H28ZM60 46H76V51Q86 54 86 64V86Q86 91 81 91H55Q50 91 50 86V64Q50 54 60 51Z"
+                              fill="#8299ee"/>
+                        <path d="M15 65H47V73H15ZM57 34H79V43H57ZM57 64H79V82H57Z" fill="#7fdcb4"/>
+                        <path d="M19 40H28M19 48H28M19 56H28M68 68V78M63 73H73" fill="none" stroke="#161429"
+                              stroke-width="3"/>
+                    </svg>
+                    Glucose</a></li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">3</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">4</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">5</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">6</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">7</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <svg viewBox="0 12 100 76" aria-hidden="true">
+                            <text x="50" y="68">8</text>
+                        </svg>
+                        open slot
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="win" id="terminal">
+        <div class="bar"><b>terminal</b>
+            <button aria-label="Close terminal">×</button>
+        </div>
+        <pre aria-live="polite">Welcome to scrungy.ca
 Type help and press Enter.
 </pre>
-    <form><label for="cmd">guest&gt;</label><input id="cmd" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
-  </section>
+        <form><label for="cmd">guest&gt;</label><input id="cmd" maxlength="100" autocomplete="off" autocapitalize="off"
+                                                       spellcheck="false"></form>
+    </section>
 
-  <section class="win" id="guestbook" data-mode="Away" hidden>
-    <div class="bar"><b>Scrungy - Conversation</b><button aria-label="Close guestbook">×</button></div>
-    <div class="who"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="2" y="2" width="46" height="46" rx="9" fill="#131125" stroke="#7fdcb4" stroke-width="3"/><path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/><circle cx="25" cy="18" r="8" fill="#ea72c8"/></svg><div><strong>Scrungy</strong><span id="status">Away</span></div></div>
-    <div class="tabs" role="tablist" aria-label="Guestbook">
-      <button role="tab" id="tab-chat" aria-controls="chat" aria-selected="true">Chat</button>
-      <button role="tab" id="tab-book" aria-controls="book" aria-selected="false" tabindex="-1">Guestbook</button>
-    </div>
-    <div class="log" id="chat" role="tabpanel" aria-labelledby="tab-chat" aria-live="polite" tabindex="0"><p class="note">Leave a message and it lands in my guestbook, where anyone can read it once I approve it. Replies here are automatic.</p></div>
-    <div class="log" id="book" role="tabpanel" aria-labelledby="tab-book" tabindex="0" hidden></div>
-    <form id="say">
-      <label for="msg">Message</label><textarea id="msg" maxlength="280" placeholder="Type a message"></textarea>
-      <label for="name">Your name</label><input id="name" maxlength="30" placeholder="Your name" autocomplete="nickname">
-      <button type="button" class="nudge">Nudge</button><button class="send">Send</button>
-      <div id="check"></div>
-    </form>
-  </section>
+    <section class="win" id="guestbook" data-mode="Away" hidden>
+        <div class="bar"><b>Scrungy - Conversation</b>
+            <button aria-label="Close guestbook">×</button>
+        </div>
+        <div class="who">
+            <svg viewBox="0 0 50 50" aria-hidden="true">
+                <rect x="2" y="2" width="46" height="46" rx="9" fill="#131125" stroke="#7fdcb4" stroke-width="3"/>
+                <path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/>
+                <circle cx="25" cy="18" r="8" fill="#ea72c8"/>
+            </svg>
+            <div><strong>Scrungy</strong><span id="status">Away</span></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Guestbook">
+            <button role="tab" id="tab-chat" aria-controls="chat" aria-selected="true">Chat</button>
+            <button role="tab" id="tab-book" aria-controls="book" aria-selected="false" tabindex="-1">Guestbook</button>
+        </div>
+        <div class="log" id="chat" role="tabpanel" aria-labelledby="tab-chat" aria-live="polite" tabindex="0"><p
+                class="note">Leave a message and it lands in my guestbook, where anyone can read it once I approve it.
+            Replies here are automatic.</p></div>
+        <div class="log" id="book" role="tabpanel" aria-labelledby="tab-book" tabindex="0" hidden></div>
+        <form id="say">
+            <label for="msg">Message</label><textarea id="msg" maxlength="280" placeholder="Type a message"></textarea>
+            <label for="name">Your name</label><input id="name" maxlength="30" placeholder="Your name"
+                                                      autocomplete="nickname">
+            <button type="button" class="nudge">Nudge</button>
+            <button class="send">Send</button>
+            <div id="check"></div>
+        </form>
+    </section>
 </main>
 
-<div id="toast" class="off" role="status"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="2" y="2" width="46" height="46" rx="9" fill="#131125" stroke="#7fdcb4" stroke-width="3"/><path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/><circle cx="25" cy="18" r="8" fill="#ea72c8"/></svg><div><strong>Scrungy</strong><span></span><button class="go">Leave a message</button></div><button class="shut" aria-label="Close popup">×</button></div>
+<div id="toast" class="off" role="status">
+    <svg viewBox="0 0 50 50" aria-hidden="true">
+        <rect x="2" y="2" width="46" height="46" rx="9" fill="#131125" stroke="#7fdcb4" stroke-width="3"/>
+        <path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/>
+        <circle cx="25" cy="18" r="8" fill="#ea72c8"/>
+    </svg>
+    <div><strong>Scrungy</strong><span></span>
+        <button class="go">Leave a message</button>
+    </div>
+    <button class="shut" aria-label="Close popup">×</button>
+</div>
 
 <footer class="task">
-  <b>scrungy.ca</b>
-  <button data-open="about">about</button><button data-open="projects">projects</button><button data-open="terminal">terminal</button><button data-open="guestbook">guestbook</button>
-  <span class="gap"></span><button data-fx class="fx"></button><span id="clock"></span>
+    <b>scrungy.ca</b>
+    <button data-open="about">about</button>
+    <button data-open="projects">projects</button>
+    <button data-open="terminal">terminal</button>
+    <button data-open="guestbook">guestbook</button>
+    <span class="gap"></span>
+    <div class="counter"><em>visitor no.</em><span role="img" aria-label="loading"></span></div>
+    <button data-fx class="fx"></button>
+    <span id="clock"></span>
 </footer>
 
-<div id="dial" role="dialog" aria-modal="true" aria-label="Dial-up connection"><div>
-  <div class="bar"><b>Connecting to scrungy.ca</b></div>
-  <svg viewBox="0 0 480 150" aria-hidden="true"><g fill="#262340" stroke="#8299ee" stroke-width="4"><rect x="36" y="34" width="86" height="64" rx="8"/><path d="M62 98h34l6 16H56z"/></g><path d="m58 54 12 11-12 11M78 78h20" stroke="#7fdcb4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="401" cy="74" r="43" fill="#4b2a5e" stroke="#ea72c8" stroke-width="4"/><path d="M358 74h86M401 31q-38 43 0 86 38-43 0-86M366 52h70M366 96h70" stroke="#ea72c8" stroke-width="3" fill="none"/><path d="M122 76h236" stroke="#6c63b5" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><circle class="packet" r="7" fill="#7fdcb4"/><circle class="packet" r="7" fill="#eeecf9"/></svg>
-  <p class="step" role="status">Dialing 555-0199...</p>
-  <div class="meter" aria-hidden="true"></div>
-  <div class="act"><button class="sound">Sound: off</button><button class="skip">Skip</button></div>
-</div></div>
+<div id="dial" role="dialog" aria-modal="true" aria-label="Dial-up connection">
+    <div>
+        <div class="bar"><b>Connecting to scrungy.ca</b></div>
+        <svg viewBox="0 0 480 150" aria-hidden="true">
+            <g fill="#262340" stroke="#8299ee" stroke-width="4">
+                <rect x="36" y="34" width="86" height="64" rx="8"/>
+                <path d="M62 98h34l6 16H56z"/>
+            </g>
+            <path d="m58 54 12 11-12 11M78 78h20" stroke="#7fdcb4" stroke-width="5" fill="none" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <circle cx="401" cy="74" r="43" fill="#4b2a5e" stroke="#ea72c8" stroke-width="4"/>
+            <path d="M358 74h86M401 31q-38 43 0 86 38-43 0-86M366 52h70M366 96h70" stroke="#ea72c8" stroke-width="3"
+                  fill="none"/>
+            <path d="M122 76h236" stroke="#6c63b5" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <circle class="packet" r="7" fill="#7fdcb4"/>
+            <circle class="packet" r="7" fill="#eeecf9"/>
+        </svg>
+        <p class="step" role="status">Dialing 555-0199...</p>
+        <div class="meter" aria-hidden="true"></div>
+        <div class="act">
+            <button class="sound">Sound: off</button>
+            <button class="skip">Skip</button>
+        </div>
+    </div>
+</div>
 
-<div id="saver" hidden><canvas aria-label="Screensaver"></canvas><p>Click or press any key to return</p></div>
+<div id="saver" hidden>
+    <canvas aria-label="Screensaver"></canvas>
+    <p>Click or press any key to return</p></div>
 </body>
 </html>

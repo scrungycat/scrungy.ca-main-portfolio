@@ -12,6 +12,7 @@ function raise(win) {
 export function openWindow(id) {
   const win = document.getElementById(id);
   win.hidden = false;
+  win.dataset.opened = ''; // the terminal starts closed on small screens, see portal.css
   raise(win);
   if (phone.matches) win.scrollIntoView({ block: 'start', behavior: fx ? 'smooth' : 'auto' });
   else if (id === 'terminal') document.getElementById('cmd').focus();

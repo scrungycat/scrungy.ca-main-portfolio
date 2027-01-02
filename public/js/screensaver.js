@@ -1,8 +1,9 @@
-// The pipes screensaver. Starts after two idle minutes, unless effects are off. Any click or key closes it
+// The pipes screensaver. Starts after ten idle minutes, unless effects are off. Any click or key closes it
 import { fx } from './effects.js';
 import { introOn } from './intro.js';
 
-const IDLE = 120000, COLORS = ['#ea72c8', '#7fdcb4', '#8299ee', '#a77be0'], DIRECTIONS = [[.87, .5], [-.87, .5], [0, -1]];
+const IDLE = 10 * 60 * 1000; // ten minutes, in milliseconds
+const COLORS = ['#ea72c8', '#7fdcb4', '#8299ee', '#a77be0'], DIRECTIONS = [[.87, .5], [-.87, .5], [0, -1]];
 const el = document.getElementById('saver'), canvas = el.querySelector('canvas'), x = canvas.getContext('2d');
 const rand = n => Math.random() * n;
 let w, h, unit, pipes, drawn, frameId = 0, idle = 0, started = 0;
@@ -59,9 +60,10 @@ function stop() { cancelAnimationFrame(frameId); el.hidden = true; }
 
 function wake() {
   clearTimeout(idle);
-  idle = setTimeout(() => { if (fx && !introOn()) playSaver(); wake(); }, IDLE);
+  idle = setTimeout(() => { if (fx && !introOn() && !document.hidden) playSaver(); wake(); }, IDLE);
 }
 for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(type, wake, { passive: true });
+document.addEventListener('visibilitychange', wake); // time spent in another tab doesn't count
 wake();
 el.onclick = stop;
 addEventListener('resize', stop);
