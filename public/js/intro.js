@@ -26,7 +26,7 @@ function playSound(elapsed) {
   // Dial tone, then the keypad tones for 555-0199
   tone(350, 0, .5); tone(440, 0, .5);
   const rows = [697, 770, 852, 941], cols = [1209, 1336, 1477];
-  [[1, 1], [1, 1], [1, 1], [3, 1], [0, 0], [2, 2], [2, 2]].forEach(([r, c], i) => {
+  [[2, 1], [1, 2], [2, 0], [1, 1], [0, 2], [3, 1], [2, 2]].forEach(([r, c], i) => {
     const at = .6 + i * .16;
     tone(rows[r], at, at + .1); tone(cols[c], at, at + .1);
   });

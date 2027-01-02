@@ -39,3 +39,8 @@ for (const win of wins) {
     bar.addEventListener('lostpointercapture', () => bar.removeEventListener('pointermove', move), { once: true });
   });
 }
+
+// Escape hides an open project card until the pointer or focus moves to another one
+const top8 = document.querySelector('.top8');
+addEventListener('keydown', e => { if (e.key === 'Escape') top8.classList.add('shut'); });
+for (const li of top8.children) for (const on of ['pointerenter', 'focusin']) li.addEventListener(on, () => top8.classList.remove('shut'));

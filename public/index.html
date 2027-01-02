@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>scrungy.ca</title>
+    <title>Scrungy's Corner</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Scrungy's corner of the internet: projects, a guestbook and a working terminal.">
+    <meta name="description" content="Lindsay's project hub">
     <meta name="theme-color" content="#131125">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="/fonts/fredoka-latin-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,9 +16,8 @@
 <body>
 <canvas id="grid" aria-hidden="true"></canvas>
 
-<!-- Edit the marquee here. main.js adds the second copy that makes it loop -->
 <div class="marquee">
-    <div><span>Welcome to my corner of the internet<b>*</b>Mind the cables<b>*</b>Made by hand in a text editor<b>*</b>Now studying IT and cybersecurity<b>*</b>Drag the windows around, they don't mind</span>
+    <div><span>Welcome to my project hub fun zone 😎!<b>*</b>Please ignore the mess... this is a WIP<b>*</b>Made with some bugs along the way<b>*</b>Now studying IT and cybersecurity<b>*</b>Drag the windows around, & see what you can do in the terminal!<b>*</b></span>
     </div>
 </div>
 
@@ -54,9 +53,9 @@
                 <circle cx="24" cy="20" r="3.4" fill="#131125"/>
                 <circle cx="33" cy="20" r="3.4" fill="#131125"/>
             </svg>
-            guestbook
+            guestbook.exe
         </button>
-        <!-- Contact icon: add your address, then remove this comment wrapper
+        <!-- Contact icon: will add info later
         <a class="icon" href="mailto:you@example.com"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="5" fill="#a77be0"/><path d="m6 14 18 14 18-14" stroke="#eeecf9" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>contact</a>
         -->
     </nav>
@@ -66,13 +65,15 @@
             <button aria-label="Close about">×</button>
         </div>
         <div class="in">
-            <div class="hello">hello, I'm</div>
-            <h1 data-bubble>Scrungy</h1>
-            <p>I've worked in and around tech for about 30 years. These days I write code for fun and study IT and
-                cybersecurity.</p>
+            <div class="hello">hey, my name is...</div>
+            <h1 data-bubble>Lindsay!</h1>
+            <p>Current CIS student, class of 2027. I've been immersed in tech for about 30 years.
+                Lately I've been focused on studying IT and cybersecurity by day and messing up code at night.
+                Welcome to my little hub storing some of my projects!
+            </p>
             <div class="row">
                 <button class="btn" data-open="projects">Open projects</button>
-                <!-- Résumé button: put the file in public/, then remove this comment wrapper
+                <!-- Résumé button: will add file in public/ later
                 <a class="btn alt" href="/resume.pdf">Résumé</a>
                 -->
             </div>
@@ -88,10 +89,10 @@
         </div>
         <div class="in">
             <h2 class="cursor"><span data-bubble>Projects</span></h2>
-            <p class="sub">Scrungy's Top 8</p>
-            <!-- To fill a slot, copy the Unbeetable <li> over it. Icons are two-tone: flat shapes in the site's colours, on a 100 x 100 viewBox -->
+            <p class="sub">My Top 8</p>
             <ol class="top8">
-                <li><a href="https://unbeetable.scrungy.ca" target="_blank" rel="noopener">
+                <li><a href="https://unbeetable.scrungy.ca" target="_blank" rel="noopener"
+                       aria-describedby="card-unbeetable">
                     <svg viewBox="0 0 100 100" aria-hidden="true">
                         <path d="M47 31H53V50H47Z" fill="#7fdcb4"/>
                         <path d="M50 31C43 15 29 10 12 11 16 30 30 41 50 31Z" fill="#7fdcb4"/>
@@ -101,8 +102,11 @@
                         <path d="M31 62Q31 54 39 53M60 69H69M55 76H61" fill="none" stroke="#8a3f86" stroke-width="3.5"
                               stroke-linecap="round"/>
                     </svg>
-                    Unbeetable</a></li>
-                <li><a href="https://glucose.scrungy.ca" target="_blank" rel="noopener">
+                    Unbeetable Organics</a>
+                    <p class="card" id="card-unbeetable"><b>Unbeetable</b>Mockup site for a fictional organic CSA delivery service in PEI.<i>unbeetable.scrungy.ca</i></p>
+                </li>
+                <li><a href="https://glucose.scrungy.ca" target="_blank" rel="noopener"
+                       aria-describedby="card-glucose">
                     <svg viewBox="0 0 100 100" aria-hidden="true">
                         <path d="M29 8H33V24H38L39 31H43V65H19V31H23L24 24H29ZM28 73H34V86H42V91H20V86H28ZM60 46H76V51Q86 54 86 64V86Q86 91 81 91H55Q50 91 50 86V64Q50 54 60 51Z"
                               fill="#8299ee"/>
@@ -110,13 +114,15 @@
                         <path d="M19 40H28M19 48H28M19 56H28M68 68V78M63 73H73" fill="none" stroke="#161429"
                               stroke-width="3"/>
                     </svg>
-                    Glucose</a></li>
+                    Feline Glucose Tracker</a>
+                    <p class="card" id="card-glucose"><b>Glucose tracking portal</b>Follows my diabetic cat's blood glucose levels, displays trends, highs/lows, & generates a printable report for her vet.<i>glucose.scrungy.ca</i></p>
+                </li>
                 <li>
                     <div>
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">3</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
                 <li>
@@ -124,7 +130,7 @@
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">4</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
                 <li>
@@ -132,7 +138,7 @@
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">5</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
                 <li>
@@ -140,7 +146,7 @@
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">6</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
                 <li>
@@ -148,7 +154,7 @@
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">7</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
                 <li>
@@ -156,7 +162,7 @@
                         <svg viewBox="0 12 100 76" aria-hidden="true">
                             <text x="50" y="68">8</text>
                         </svg>
-                        open slot
+                        Coming Soon
                     </div>
                 </li>
             </ol>
@@ -168,14 +174,14 @@
             <button aria-label="Close terminal">×</button>
         </div>
         <pre aria-live="polite">Welcome to scrungy.ca
-Type help and press Enter.
+Type help, press Enter, and see what you can fiddle with!
 </pre>
         <form><label for="cmd">guest&gt;</label><input id="cmd" maxlength="100" autocomplete="off" autocapitalize="off"
                                                        spellcheck="false"></form>
     </section>
 
     <section class="win" id="guestbook" data-mode="Away" hidden>
-        <div class="bar"><b>Scrungy - Conversation</b>
+        <div class="bar"><b>Lindsay - Private Convo</b>
             <button aria-label="Close guestbook">×</button>
         </div>
         <div class="who">
@@ -184,7 +190,7 @@ Type help and press Enter.
                 <path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/>
                 <circle cx="25" cy="18" r="8" fill="#ea72c8"/>
             </svg>
-            <div><strong>Scrungy</strong><span id="status">Away</span></div>
+            <div><strong>Lindsay</strong><span id="status">Away</span></div>
         </div>
         <div class="tabs" role="tablist" aria-label="Guestbook">
             <button role="tab" id="tab-chat" aria-controls="chat" aria-selected="true">Chat</button>
@@ -198,7 +204,7 @@ Type help and press Enter.
             <label for="msg">Message</label><textarea id="msg" maxlength="280" placeholder="Type a message"></textarea>
             <label for="name">Your name</label><input id="name" maxlength="30" placeholder="Your name"
                                                       autocomplete="nickname">
-            <button type="button" class="nudge">Nudge</button>
+            <button type="button" class="nudge">Nudge!</button>
             <button class="send">Send</button>
             <div id="check"></div>
         </form>
@@ -211,7 +217,7 @@ Type help and press Enter.
         <path d="M12 42q2-14 13-14t13 14z" fill="#ea72c8"/>
         <circle cx="25" cy="18" r="8" fill="#ea72c8"/>
     </svg>
-    <div><strong>Scrungy</strong><span></span>
+    <div><strong>Lindsay</strong><span></span>
         <button class="go">Leave a message</button>
     </div>
     <button class="shut" aria-label="Close popup">×</button>
@@ -231,7 +237,7 @@ Type help and press Enter.
 
 <div id="dial" role="dialog" aria-modal="true" aria-label="Dial-up connection">
     <div>
-        <div class="bar"><b>Connecting to scrungy.ca</b></div>
+        <div class="bar"><b>Connecting...</b></div>
         <svg viewBox="0 0 480 150" aria-hidden="true">
             <g fill="#262340" stroke="#8299ee" stroke-width="4">
                 <rect x="36" y="34" width="86" height="64" rx="8"/>
@@ -246,17 +252,17 @@ Type help and press Enter.
             <circle class="packet" r="7" fill="#7fdcb4"/>
             <circle class="packet" r="7" fill="#eeecf9"/>
         </svg>
-        <p class="step" role="status">Dialing 555-0199...</p>
+        <p class="step" role="status">Dialing 867-5309...</p>
         <div class="meter" aria-hidden="true"></div>
         <div class="act">
             <button class="sound">Sound: off</button>
-            <button class="skip">Skip</button>
+            <button class="skip">Skip!</button>
         </div>
     </div>
 </div>
 
 <div id="saver" hidden>
     <canvas aria-label="Screensaver"></canvas>
-    <p>Click or press any key to return</p></div>
+    <p>Click or press any key to go back!</p></div>
 </body>
 </html>

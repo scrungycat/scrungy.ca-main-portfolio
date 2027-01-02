@@ -14,8 +14,8 @@ const help = [
 ];
 const commands = {
   help: () => help.map(([c, what]) => (c.padEnd(13) + what).trim()).join('\n'),
-  about: () => 'About 30 years around tech.\nCodes for fun. Studying IT and cybersecurity.',
-  ls: () => 'unbeetable   https://unbeetable.scrungy.ca',
+  about: () => 'Lindsay, CIS student, class of 2027.\nIT and cybersecurity by day, messing up code at night.',
+  ls: () => 'unbeetable   https://unbeetable.scrungy.ca\nglucose      https://glucose.scrungy.ca',
   'open projects': () => { openWindow('projects'); return 'Opening projects...'; },
   guestbook: () => { openWindow('guestbook'); return 'Opening guestbook...'; },
   fx: () => `Effects are ${fx ? 'on' : 'off'}. Try fx on or fx off.`,

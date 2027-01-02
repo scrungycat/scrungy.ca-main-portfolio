@@ -108,7 +108,7 @@ form.onsubmit = async e => {
     if (msg.value.trim() === text) msg.value = '';
     const reply = replied ? 'Got that one too.' : "Thanks for the message! It goes in the guestbook once I've read it.";
     replied = true;
-    setTimeout(() => say('Scrungy (auto-reply)', reply), 900);
+    setTimeout(() => say('Lindsay (auto-reply)', reply), 900);
   } catch (err) {
     note(err instanceof TypeError ? 'That did not send. Check your connection and try again.' : err.message);
   }

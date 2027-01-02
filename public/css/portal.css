@@ -21,7 +21,7 @@
 
 /* ---- Desktop icons ---- */
 .desk{position:relative;min-height:calc(100vh - 90px);padding:22px}
-.icons{display:grid;gap:10px;width:104px}
+.icons{display:grid;gap:10px;width:116px}
 .icon{display:grid;justify-items:center;gap:6px;padding:10px 4px;background:none;border:1px solid transparent;border-radius:10px;color:inherit;font:600 12px var(--mono);letter-spacing:-.03em;text-decoration:none}
 .icon svg{width:46px;height:46px;transition:transform .2s}
 .icon:hover{background:#322d55cc;border-color:var(--magenta);color:var(--magenta)}
@@ -40,7 +40,7 @@
 /* about.txt */
 #about{container-type:inline-size}
 #about h1{font-size:clamp(60px,20cqw,158px);line-height:1;margin-bottom:20px}
-#about p{max-width:58ch;font-size:clamp(14px,2.05cqw,16px);line-height:1.75}
+#about p{max-width:70ch;font-size:clamp(14px,2.05cqw,16px);line-height:1.75}
 #about .hello{font:600 14px/1.55 var(--mono);color:var(--green)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px;padding-top:18px;border-top:2px dashed var(--line)}
@@ -208,4 +208,28 @@
   #terminal input,#say input,#say textarea{font-size:16px} /* smaller text makes iPhones zoom in */
   .top8 a,.top8 div{font-size:10px}
   .task [data-open]{display:none}
+}
+
+/* Project cards: pop up on hover or keyboard focus. Touch and small screens list them under the tiles */
+.top8 li{position:relative}
+.card{margin:0;padding:12px 14px;border:2px solid var(--magenta);border-radius:10px;background:var(--ink);color:var(--text);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.card b{display:block;margin-bottom:3px;font:600 17px/1.3 var(--title)}
+.card i{display:block;margin-top:6px;color:var(--green);font-style:normal;font-size:11px}
+@media(hover:hover) and (min-width:861px){
+
+  .card{position:absolute;z-index:2;left:0;top:calc(100% + 6px);width:260px;box-shadow:6px 6px 0 #0d0b1c99;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);transition:.15s}
+
+  .top8 li:nth-child(4n+3) .card,.top8 li:nth-child(4n) .card{left:auto;right:0}
+
+  .top8 li:nth-child(n+5) .card{top:auto;bottom:calc(100% + 10px)}
+
+  .top8 li:hover .card,.top8 a:focus-visible+.card{visibility:visible;opacity:1;transform:none;transition-delay:.12s}
+
+  .top8.shut li .card{visibility:hidden;opacity:0;transition:none}
+}
+@media(hover:none),(max-width:860px){
+
+  .top8 li{display:contents}
+
+  .card{order:1;grid-column:1/-1;border-color:var(--line)}
 }
